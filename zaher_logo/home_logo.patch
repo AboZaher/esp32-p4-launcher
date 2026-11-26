@@ -1,0 +1,30 @@
+diff --git a/launcher/main/CMakeLists.txt b/launcher/main/CMakeLists.txt
+index e21365e..60ecfc2 100644
+--- a/launcher/main/CMakeLists.txt
++++ b/launcher/main/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ idf_component_register(
+-    SRCS "main.c" "home.c" "store.c"
++    SRCS "main.c" "home.c" "store.c" "zaher_logo.c"
+     INCLUDE_DIRS "."
+     EMBED_FILES "../../apps/common/icons/folder_community.png" "../../apps/common/icons/store.png"
+     REQUIRES board bsp lx_loader lx_devlink lx_comp lx_audio lx_input lx_common lx_update lx_net lx_web lvgl
+diff --git a/launcher/main/home.c b/launcher/main/home.c
+index fbb3afe..5492b64 100644
+--- a/launcher/main/home.c
++++ b/launcher/main/home.c
+@@ -614,6 +614,14 @@ static void build_home(void)
+     lv_obj_set_style_bg_grad_color(s_home, C_BG_BOTTOM, 0);
+     lv_obj_set_style_bg_grad_dir(s_home, LV_GRAD_DIR_VER, 0);
+ 
++    /* Background: ZAHER logo, faded (opacity baked into zaher_logo.c), centred on the app grid,
++     * made first so everything else draws over it */
++    LV_IMAGE_DECLARE(zaher_logo);
++    lv_obj_t *bg_logo = lv_image_create(s_home);
++    lv_image_set_src(bg_logo, &zaher_logo);
++    lv_obj_remove_flag(bg_logo, LV_OBJ_FLAG_CLICKABLE);
++    lv_obj_align(bg_logo, LV_ALIGN_CENTER, 0, 34);
++
+     /* Header: logo, clock, SD card, settings */
+     lv_obj_t *p4 = label(s_home, &lv_font_montserrat_48, C_ACCENT, "P4");
+     lv_obj_set_pos(p4, 18, 6);

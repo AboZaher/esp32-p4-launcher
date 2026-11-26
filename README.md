@@ -5,11 +5,23 @@
 
 | קובץ | גרסה | מתי להשתמש |
 |---|---|---|
+| `launcher_guition_p4_43_v3_0.36.1_ZAHER_full.bin` | **0.36.1** + לוגו ZAHER ברקע | הגרסה החדשה עם הלוגו של zaher.co.il ברקע מסך הבית |
 | `launcher_guition_p4_43_v3_0.29.0_full.bin` | **0.29** (רשמי של המורה) | **מומלץ** לצריבה |
 | `launcher_guition_p4_43_v3_0.29.0_AbedMihilia_full.bin` | **0.29** + השם שלי | 0.29 עם "Abed Mihilia" במסך הבית |
 | `launcher_guition_p4_43_v3_0.28.1_FIXED_full.bin` | **0.28** (התיקון שלי) | גיבוי בלבד |
 
 מגרסה 0.29 אפשר להשתמש ב-**Settings → Update** בלי חשש (אבל בגרסה עם השם, עדכון ימחק את השם).
+
+## גרסה 0.36.1 עם לוגו ZAHER
+נבנתה מקוד המקור של המורה (giltal/ESP32_P4_Launcher, גרסה 0.36.1) עם ESP-IDF 5.5.6, ללוח `guition_p4_43_v3`.
+ברקע מסך הבית מופיע הלוגו מ-zaher.co.il, שקוף ב-35%, במרכז המסך מאחורי האייקונים. הלוגו בנוי בתוך הקושחה (לא צריך קובץ בכרטיס SD).
+**לא להשתמש ב-Settings → Update** בגרסה הזאת: העדכון יחליף אותה בגרסה של המורה והלוגו ייעלם.
+
+התיקייה `zaher_logo` כוללת את מה שצריך כדי לבנות אותה מחדש:
+- `zaher_logo.png`: הלוגו המקורי
+- `make_logo_c.py`: הופך את ה-PNG לתמונת LVGL: `python make_logo_c.py zaher_logo.png launcher/main/zaher_logo.c 560 0.35` (רוחב, שקיפות)
+- `home_logo.patch`: השינוי ב-`home.c` וב-`CMakeLists.txt` (`git apply home_logo.patch` בתיקיית המקור)
+- בנייה: `cd launcher; idf.py -B build_guition_p4_43_v3 -DLX_BOARD=guition_p4_43_v3 build`, ואז `esptool merge_bin -o out_full.bin @flash_args` בתיקיית ה-build
 
 `patch_name.py` מחליף את השורה "ESP32-P4  Application Hub" במסך הבית בטקסט אחר ומתקן checksum ו-SHA256:
 `python patch_name.py <in.bin> <out.bin> "Abed Mihilia"`
